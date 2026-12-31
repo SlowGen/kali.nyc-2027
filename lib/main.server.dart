@@ -8,6 +8,7 @@ import 'package:jaspr/dom.dart';
 // Server-specific Jaspr import.
 import 'package:jaspr/server.dart';
 import 'package:kali2027/app.dart';
+import 'package:kali2027/constants/site.dart';
 // This file is generated automatically by Jaspr, do not remove or edit.
 import 'package:kali2027/main.server.options.dart';
 
@@ -18,7 +19,10 @@ void main() {
     Document(
       title: 'kali.nyc',
       lang: 'en',
-      head: [link(href: '/favicon.ico', rel: 'icon', type: 'image/x-icon')],
+      head: [
+        link(href: '/favicon.ico', rel: 'icon', type: 'image/x-icon'),
+        link(href: SiteImages.background, rel: 'preload', as: 'image'),
+      ],
       body: const App(),
     ),
   );

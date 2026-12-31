@@ -12,7 +12,7 @@ class Header extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     return header(classes: 'site-header', [
-      const Typewriter(phrases: ['kali.nyc', 'ceo / cto', 'software engineer']),
+      const Typewriter(phrases: ['kali.nyc', 'software engineer', 'founder']),
       const SiteMenu(),
     ]);
   }

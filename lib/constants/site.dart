@@ -45,6 +45,10 @@ abstract final class SiteImages {
   /// Full-page sunset background.
   static const background = '/images/background.jpg';
 
+  /// A 32px copy of [background], embedded in every page to show while the full photo loads.
+  static const backgroundPlaceholder =
+      'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAeACADASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAwQBBQYC/8QAKBAAAgIBAwIEBwAAAAAAAAAAAQIAAxESITEEIgUGE1EVM0FCYZGh/8QAFgEBAQEAAAAAAAAAAAAAAAAAAwAE/8QAHBEAAgIDAQEAAAAAAAAAAAAAAQIAEQQhQQMy/9oADAMBAAIRAxEAPwA1KHHYfpHUBZVy444lclmV7SMDkQ1FoI2wTBHqCNTS+OwO436eM43ilxCncyTaqZA5PsYL5jbgmV3L4FRC7rKaWVbHOo8BRn9zj4z0tbEBmPv28TNN1B1B9CggY2gjfqrKlR+DjiEuOOmOcx+CaW7x+hSvonUMZJC/zeLDzIFZw1TuPtOQJQK25EFcd88xlUAVM7OWNmf/2Q==';
+
   /// Portrait on the About page.
   static const headshot = '/images/headshot.jpg';
 
