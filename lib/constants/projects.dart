@@ -11,7 +11,7 @@ const List<Project> projects = [
         'My company, founded in NYC in 2025, builds technology for nightlife. Our first product is Julep, which lets guests open a bar tab, close out and tip from their phone, and gives bars mobile payments without replacing their POS.',
     links: [
       (label: 'checkson.me', href: SiteLinks.checksOnMe),
-      (label: 'Julep', href: SiteLinks.julep),
+      (label: 'gojulep.com', href: SiteLinks.julep),
     ],
   ),
   (
