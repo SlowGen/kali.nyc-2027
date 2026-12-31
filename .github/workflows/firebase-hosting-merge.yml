@@ -6,6 +6,9 @@ name: Deploy to Firebase Hosting on merge
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Lets Google verify this run (Workload Identity Federation)
     steps:
       - uses: actions/checkout@v4
       - uses: dart-lang/setup-dart@v1
@@ -13,9 +16,11 @@ jobs:
           sdk: 3.14.4
       - run: dart pub global activate jaspr_cli 0.24.0-beta.3
       - run: dart pub get --enforce-lockfile && jaspr build
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/719527063114/locations/global/workloadIdentityPools/github/providers/kali-nyc-2027
+          service_account: github-deploy@kali-nyc-83086.iam.gserviceaccount.com
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
-          repoToken: '${{ secrets.GITHUB_TOKEN }}'
-          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_KALI_NYC_83086 }}'
           channelId: live
           projectId: kali-nyc-83086

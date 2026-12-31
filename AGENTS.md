@@ -42,4 +42,4 @@ Skills live in `.agents/skills/`; `.claude/skills` is a symlink to it.
 
 Firebase Hosting, project `kali-nyc-83086`, publishing `build/jaspr/`.
 
-Every push to `main` runs `.github/workflows/firebase-hosting-merge.yml`, which builds the site and **replaces the live kali.nyc**. It needs the repository secret `FIREBASE_SERVICE_ACCOUNT_KALI_NYC_83086`. The Dart SDK and `jaspr_cli` versions are pinned there; update them together with `pubspec.yaml`.
+Every push to `main` runs `.github/workflows/firebase-hosting-merge.yml`, which builds the site and **replaces the live kali.nyc**. It signs in to Google with Workload Identity Federation as `github-deploy@kali-nyc-83086.iam.gserviceaccount.com`, so there is no key or repository secret. Google only accepts runs from `main` in this repository. The Dart SDK and `jaspr_cli` versions are pinned there; update them together with `pubspec.yaml`.
