@@ -49,6 +49,9 @@ abstract final class Space {
 /// Corner radius of panels and section cards.
 const panelRadius = BorderRadius.all(Radius.circular(Unit.pixels(20)));
 
+/// Path of the bundled Roboto file, Latin characters in weights 300 to 400.
+const robotoUrl = '/fonts/roboto.woff2';
+
 /// Font stack for everything except the typewriter, which uses the browser default.
 const sansFont = FontFamily.list([
   FontFamily('Roboto'),
@@ -68,20 +71,40 @@ const focusOutline = Outline(
 /// Global reset, page background and shared text styles.
 @css
 List<StyleRule> get styles => [
+  // `css.fontFace` can't set a weight range or `font-display`.
+  css('@font-face').styles(
+    raw: {
+      'font-family': 'Roboto',
+      'font-weight': '300 400',
+      'font-display': 'fallback',
+      'src': "url($robotoUrl) format('woff2')",
+    },
+  ),
   css('*, *::before, *::after').styles(boxSizing: .borderBox),
   css('html').styles(backgroundColor: backdropColor),
-  css('body').styles(minHeight: 100.vh, margin: .zero, color: textColor),
+  css('body').styles(
+    minHeight: 100.vh,
+    margin: .zero,
+    color: textColor,
+    // Keeps content clear of notches and the phone's navigation bar.
+    raw: {
+      'padding': '0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px)',
+    },
+  ),
   // A fixed layer rather than `background-attachment: fixed`, which iOS ignores.
   css('body::before').styles(
     content: '',
     position: .fixed(top: 0.px, left: 0.px),
     zIndex: ZIndex(-1),
     width: 100.vw,
-    height: 100.vh,
     backgroundPosition: .center,
     backgroundRepeat: .noRepeat,
     backgroundSize: .cover,
-    raw: {'background-image': 'url(${SiteImages.background}), url(${SiteImages.backgroundPlaceholder})'},
+    raw: {
+      // Reaches behind the phone's navigation bar.
+      'height': 'calc(100vh + env(safe-area-inset-bottom, 0px))',
+      'background-image': 'url(${SiteImages.background}), url(${SiteImages.backgroundPlaceholder})',
+    },
   ),
   css('h1, h2, p').styles(margin: .zero),
   css('a').styles(color: .inherit),
