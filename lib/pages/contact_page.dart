@@ -22,7 +22,6 @@ class ContactPage extends StatelessComponent {
     return ContentPanel(
       route: AppRoutes.contact,
       title: 'Get in touch!',
-      classes: 'contact-page',
       children: [
         div(classes: 'contact-icons', [
           for (final link in _links)

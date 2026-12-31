@@ -25,24 +25,23 @@ class AboutPage extends StatelessComponent {
             ]),
             p(classes: 'body-text', [
               .text(
-                "This journey eventually led me to Flutter, a technology that I've been a devoted advocate for since 2020. My work goes beyond standard cross-platform development and I became the 'go-to' person for creating browser extensions and navigating the complexities of js_interop. My commitment to the community is also a huge part of my story, as a proud Flutterista I have served as the Program Manager for the Flutteristas Conference 2025. I have spoken at FlutterCon USA several times and am on the Program Committee, and I'm a frequent guest on Humpday Q&A, a Flutter community livestream.",
+                "This journey eventually led me to Flutter, a technology that I've been a devoted advocate for since 2020. My work goes beyond standard cross-platform development and I became the 'go-to' person for creating browser extensions and navigating the complexities of js_interop. My commitment to the community is also a huge part of my story: as a proud Flutterista, I was Program Manager for the Flutteristas Conference 2025. I have ",
               ),
+              _link('spoken at FlutterCon USA', SiteLinks.flutterConTalks),
+              .text(" several times and am on the Program Committee, and I'm a frequent guest on "),
+              _link('Humpday Q&A', SiteLinks.humpdayQa),
+              .text(', a Flutter community livestream.'),
             ]),
             p(classes: 'body-text', [
               .text('In 2025, I started my own company, '),
-              a(
-                href: SiteLinks.checksOnMe,
-                target: .blank,
-                attributes: {'rel': 'noopener'},
-                [.text('ChecksOnMe')],
-              ),
+              _link('ChecksOnMe', SiteLinks.checksOnMe),
               .text(
                 ', building technology for nightlife. It brings the two halves of my career together: my years in hospitality and my love of tech.',
               ),
             ]),
             p(classes: 'body-text', [
               .text(
-                "My path is a testament to the power of a relentless pursuit of knowledge. I'm excited to continue building innovative solutions and contributing to the vibrant Flutter ecosystem.",
+                "I love hard, niche problems and the people who solve them together. If you're building something interesting with Flutter, come say hi.",
               ),
             ]),
           ]),
@@ -53,6 +52,9 @@ class AboutPage extends StatelessComponent {
       ],
     );
   }
+
+  Component _link(String label, String href) =>
+      a(href: href, target: .blank, attributes: {'rel': 'noopener'}, [.text(label)]);
 
   @css
   static List<StyleRule> get styles => aboutPageStyles;

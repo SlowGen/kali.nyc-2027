@@ -3,7 +3,6 @@ import 'package:kali2027/constants/theme.dart';
 
 /// Styles for the Contact page.
 List<StyleRule> get contactPageStyles => [
-  css('.contact-page').styles(color: inkColor),
   css('.contact-icons').styles(
     display: .flex,
     height: 114.px,
@@ -13,6 +12,7 @@ List<StyleRule> get contactPageStyles => [
   ),
   css('.contact-icons a').styles(display: .flex, padding: .all(30.px)),
   css('.contact-speaking').styles(
+    color: inkColor,
     textAlign: .center,
     fontFamily: sansFont,
     fontSize: 16.px,

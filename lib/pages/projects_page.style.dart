@@ -1,20 +1,15 @@
 import 'package:jaspr/dom.dart';
-import 'package:kali2027/constants/theme.dart';
 
 /// Styles for the Projects page.
 List<StyleRule> get projectsPageStyles => [
-  css('.projects-content').styles(
-    display: .grid,
-    justifyContent: .center,
-    alignItems: .stretch,
-    gridTemplate: GridTemplate(columns: GridTracks([GridTrack(.auto), GridTrack(.auto)])),
-    gap: .all(Space.gridGap),
+  // Frosted, because the list reaches down over the dark, busy rooftops.
+  css('.projects-page').styles(
+    backdropFilter: .blur(14.px),
+    backgroundColor: const Color.rgba(171, 162, 157, 0.65),
   ),
-  css.media(MediaQuery.screen(maxWidth: Breakpoints.desktopBelow), [
-    css('.projects-content').styles(
-      gridTemplate: GridTemplate(columns: GridTracks([GridTrack(.minmax(TrackSize(0.px), .fr(1)))])),
-      justifyItems: .center,
-      gap: .all(Space.gutter),
-    ),
-  ]),
+  css('.projects-content').styles(
+    maxWidth: 840.px,
+    padding: .symmetric(vertical: 8.px, horizontal: 0.px),
+    margin: .symmetric(vertical: 0.px, horizontal: .auto),
+  ),
 ];

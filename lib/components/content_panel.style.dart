@@ -11,6 +11,7 @@ List<StyleRule> get contentPanelStyles => [
       backgroundColor: panelColor,
     ),
     css('h1').styles(
+      color: inkColor,
       fontFamily: sansFont,
       fontSize: 24.px,
       fontWeight: .w400,

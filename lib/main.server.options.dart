@@ -8,7 +8,7 @@ import 'package:jaspr/server.dart';
 import 'package:kali2027/components/content_panel.dart' as _content_panel;
 import 'package:kali2027/components/header.dart' as _header;
 import 'package:kali2027/components/photo_slideshow.dart' as _photo_slideshow;
-import 'package:kali2027/components/project_card.dart' as _project_card;
+import 'package:kali2027/components/project_entry.dart' as _project_entry;
 import 'package:kali2027/components/section_card.dart' as _section_card;
 import 'package:kali2027/components/section_nav.dart' as _section_nav;
 import 'package:kali2027/components/site_menu.dart' as _site_menu;
@@ -56,7 +56,7 @@ ServerOptions get defaultServerOptions => ServerOptions(
     ..._content_panel.ContentPanel.styles,
     ..._header.Header.styles,
     ..._photo_slideshow.PhotoSlideshow.styles,
-    ..._project_card.ProjectCard.styles,
+    ..._project_entry.ProjectEntry.styles,
     ..._section_card.SectionCard.styles,
     ..._section_nav.SectionNav.styles,
     ..._site_menu.SiteMenu.styles,

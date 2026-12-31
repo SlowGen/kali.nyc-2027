@@ -13,8 +13,10 @@ abstract final class SiteLinks {
   static const sessionize = 'https://sessionize.com/kali/';
 
   /// FlutterCon USA talk recordings.
-  static const flutterConTalks =
-      'https://youtube.com/playlist?list=PLsUxGwS800yXFNiS08rLEO1B2uoFEzs_f&si=yImIbFqjg83gA2LZ';
+  static const flutterConTalks = 'https://www.youtube.com/playlist?list=PLsUxGwS800yXFNiS08rLEO1B2uoFEzs_f';
+
+  /// Home of the Humpday Q&A livestream.
+  static const humpdayQa = 'https://www.youtube.com/@FlutterCommunity';
 
   /// Browser extension demo code.
   static const bookmarksDemo = 'https://github.com/slowGen/bookmarks-demo';
