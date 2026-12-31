@@ -39,19 +39,7 @@ import 'package:kali2027/app.dart' as _app;
 /// ```
 ServerOptions get defaultServerOptions => ServerOptions(
   clientId: 'main.client.dart.js',
-  clients: {
-    _photo_slideshow.PhotoSlideshow:
-        ClientTarget<_photo_slideshow.PhotoSlideshow>(
-          'photo_slideshow',
-          params: __photo_slideshowPhotoSlideshow,
-        ),
-    _project_carousel.ProjectCarousel:
-        ClientTarget<_project_carousel.ProjectCarousel>('project_carousel'),
-    _typewriter.Typewriter: ClientTarget<_typewriter.Typewriter>(
-      'typewriter',
-      params: __typewriterTypewriter,
-    ),
-  },
+  clients: {_app.App: ClientTarget<_app.App>('app')},
   styles: () => [
     ..._theme.styles,
     ..._app.App.styles,
@@ -70,10 +58,3 @@ ServerOptions get defaultServerOptions => ServerOptions(
     ..._main_page.MainPage.styles,
   ],
 );
-
-Map<String, Object?> __photo_slideshowPhotoSlideshow(
-  _photo_slideshow.PhotoSlideshow c,
-) => {'photos': c.photos};
-Map<String, Object?> __typewriterTypewriter(_typewriter.Typewriter c) => {
-  'phrases': c.phrases,
-};

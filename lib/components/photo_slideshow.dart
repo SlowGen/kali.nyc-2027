@@ -5,7 +5,6 @@ import 'package:jaspr/jaspr.dart';
 import 'package:kali2027/components/photo_slideshow.style.dart';
 
 /// Shows one of [photos] at a time, cross-fading to the next every five seconds or when clicked.
-@client
 class PhotoSlideshow extends StatefulComponent {
   /// Creates a slideshow of image URLs.
   const PhotoSlideshow({required this.photos, super.key});

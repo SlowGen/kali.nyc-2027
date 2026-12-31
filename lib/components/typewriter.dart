@@ -8,7 +8,6 @@ import 'package:universal_web/web.dart' as web;
 /// Types and erases [phrases] in a loop.
 ///
 /// The first phrase is pre-rendered, and stays put for visitors who prefer reduced motion.
-@client
 class Typewriter extends StatefulComponent {
   /// Creates a typewriter that loops through [phrases].
   const Typewriter({required this.phrases, super.key});

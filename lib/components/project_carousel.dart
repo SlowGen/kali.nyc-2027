@@ -10,7 +10,6 @@ import 'package:universal_web/web.dart' as web;
 ///
 /// The track is a native scroll-snap container, so swiping and scrolling work without JavaScript;
 /// the arrows and dots scroll it.
-@client
 class ProjectCarousel extends StatefulComponent {
   /// Creates the project slider.
   const ProjectCarousel({super.key});

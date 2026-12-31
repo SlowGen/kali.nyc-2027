@@ -69,14 +69,6 @@ const focusOutline = Outline(
 @css
 List<StyleRule> get styles => [
   css('*, *::before, *::after').styles(boxSizing: .borderBox),
-  // Cross-fade between pages in browsers that support it.
-  css('@view-transition').styles(raw: {'navigation': 'auto'}),
-  // Fade the new page in over the old one; the default blends both, which flashes brighter.
-  css.keyframes('page-fade-in', {'from': const Styles(opacity: 0)}),
-  css('::view-transition-old(root)').styles(raw: {'animation': 'none'}),
-  css('::view-transition-new(root)').styles(
-    raw: {'animation': 'page-fade-in 250ms ease', 'mix-blend-mode': 'normal'},
-  ),
   css('html').styles(backgroundColor: backdropColor),
   css('body').styles(minHeight: 100.vh, margin: .zero, color: textColor),
   // A fixed layer rather than `background-attachment: fixed`, which iOS ignores.

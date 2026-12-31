@@ -1,8 +1,10 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
+import 'package:jaspr_router/jaspr_router.dart';
 import 'package:kali2027/components/material_icon.dart';
 import 'package:kali2027/components/site_menu.style.dart';
 import 'package:kali2027/constants/routes.dart';
+import 'package:universal_web/web.dart' as web;
 
 /// Page menu behind the header's hamburger button.
 ///
@@ -12,6 +14,9 @@ class SiteMenu extends StatelessComponent {
   const SiteMenu({super.key});
 
   static const _menuId = 'site-menu';
+
+  /// Closes the menu if it is open.
+  static void close() => (web.document.getElementById(_menuId) as web.HTMLElement?)?.hidePopover();
 
   @override
   Component build(BuildContext context) {
@@ -27,7 +32,7 @@ class SiteMenu extends StatelessComponent {
         classes: 'site-menu',
         attributes: {'popover': '', 'aria-label': 'Site'},
         [
-          for (final route in AppRoutes.all) a(href: route.path, [.text(route.label)]),
+          for (final route in AppRoutes.all) Link(to: route.path, child: .text(route.label)),
         ],
       ),
     ]);

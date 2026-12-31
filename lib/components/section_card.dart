@@ -1,5 +1,6 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
+import 'package:jaspr_router/jaspr_router.dart';
 import 'package:kali2027/components/section_card.style.dart';
 import 'package:kali2027/constants/routes.dart';
 
@@ -13,9 +14,11 @@ class SectionCard extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    return a(href: route.path, classes: 'section-card', [
-      span([.text(route.label)]),
-    ]);
+    return Link(
+      to: route.path,
+      classes: 'section-card',
+      child: span([.text(route.label)]),
+    );
   }
 
   @css

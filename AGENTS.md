@@ -26,7 +26,8 @@ Install the CLI with `dart pub global activate jaspr_cli 0.24.0-beta.3`. Jaspr s
 ## Conventions
 
 - One component per file, theme tokens first, styles in a sibling `*.style.dart`. See `.claude/rules/component-files-and-styles.md`.
-- Stay in `mode: static`. Use `@client` only on components that need browser interactivity.
+- Stay in `mode: static`. `App` is the only `@client` component; everything under it is hydrated with it, so don't annotate others.
+- Link between pages with the router's `Link`, not `a`. It swaps the page content without reloading the header and background.
 - JavaScript interop goes through `dart:js_interop` or `package:universal_web`. Never `dart:html`, `package:js` or `package:js_util`.
 - Every page must work on mobile and desktop and meet accessibility basics.
 - Strip metadata from photos before adding them to `web/`; phone photos carry GPS coordinates.
