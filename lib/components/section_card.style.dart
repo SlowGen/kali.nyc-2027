@@ -22,7 +22,7 @@ List<StyleRule> get sectionCardStyles => [
       textAlign: .center,
       fontFamily: sansFont,
       fontSize: 34.px,
-      fontWeight: .w100,
+      fontWeight: .w400,
       textTransform: .lowerCase,
       letterSpacing: 0.25.px,
       lineHeight: 42.px,
