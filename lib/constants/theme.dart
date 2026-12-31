@@ -52,7 +52,7 @@ const panelRadius = BorderRadius.all(Radius.circular(Unit.pixels(20)));
 /// Path of the bundled Roboto file, Latin characters in weights 300 to 400.
 const robotoUrl = '/fonts/roboto.woff2';
 
-/// Font stack for everything except the typewriter, which uses the browser default.
+/// Font stack for the whole site.
 const sansFont = FontFamily.list([
   FontFamily('Roboto'),
   FontFamily('Helvetica'),

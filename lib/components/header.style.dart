@@ -10,9 +10,11 @@ List<StyleRule> get headerStyles => [
     justifyContent: .spaceBetween,
     alignItems: .center,
     color: inkColor,
+    fontFamily: sansFont,
     fontSize: 50.px,
   ),
   css.media(MediaQuery.screen(maxWidth: Breakpoints.desktopBelow), [
-    css('.site-header').styles(height: 100.px, fontSize: 36.px),
+    // Shrinks on narrow phones so the longest phrase clears the menu button.
+    css('.site-header').styles(height: 100.px, raw: {'font-size': 'min(36px, 8.5vw)'}),
   ]),
 ];
