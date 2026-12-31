@@ -7,7 +7,7 @@ import 'package:kali2027/constants/routes.dart';
 /// Translucent page panel: a heading, the page's content, then links to the other pages.
 class ContentPanel extends StatelessComponent {
   /// Creates the panel for the [route] page.
-  const ContentPanel({required this.route, required this.title, required this.children, this.classes = '', super.key});
+  const ContentPanel({required this.route, required this.title, required this.children, super.key});
 
   /// The page this panel belongs to.
   final AppRoute route;
@@ -15,15 +15,12 @@ class ContentPanel extends StatelessComponent {
   /// Page heading.
   final String title;
 
-  /// Extra CSS classes for page-specific styling.
-  final String classes;
-
   /// Page content.
   final List<Component> children;
 
   @override
   Component build(BuildContext context) {
-    return div(classes: 'content-panel $classes'.trim(), [
+    return div(classes: 'content-panel', [
       h1([.text(title)]),
       ...children,
       SectionNav(current: route),

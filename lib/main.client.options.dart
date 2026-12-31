@@ -8,6 +8,8 @@ import 'package:jaspr/client.dart';
 
 import 'package:kali2027/components/photo_slideshow.dart'
     deferred as _photo_slideshow;
+import 'package:kali2027/components/project_carousel.dart'
+    deferred as _project_carousel;
 import 'package:kali2027/components/typewriter.dart' deferred as _typewriter;
 
 /// Default [ClientOptions] for use with your Jaspr project.
@@ -37,6 +39,13 @@ Map<String, ClientLoader> _$clients() => {
     loader: _photo_slideshow.loadLibrary,
     libraryId: kDebugMode
         ? 'package:kali2027/components/photo_slideshow.dart'
+        : null,
+  ),
+  'project_carousel': ClientLoader(
+    (p) => _project_carousel.ProjectCarousel(),
+    loader: _project_carousel.loadLibrary,
+    libraryId: kDebugMode
+        ? 'package:kali2027/components/project_carousel.dart'
         : null,
   ),
   'typewriter': ClientLoader(

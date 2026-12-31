@@ -8,7 +8,8 @@ import 'package:jaspr/server.dart';
 import 'package:kali2027/components/content_panel.dart' as _content_panel;
 import 'package:kali2027/components/header.dart' as _header;
 import 'package:kali2027/components/photo_slideshow.dart' as _photo_slideshow;
-import 'package:kali2027/components/project_entry.dart' as _project_entry;
+import 'package:kali2027/components/project_card.dart' as _project_card;
+import 'package:kali2027/components/project_carousel.dart' as _project_carousel;
 import 'package:kali2027/components/section_card.dart' as _section_card;
 import 'package:kali2027/components/section_nav.dart' as _section_nav;
 import 'package:kali2027/components/site_menu.dart' as _site_menu;
@@ -18,7 +19,6 @@ import 'package:kali2027/pages/about_page.dart' as _about_page;
 import 'package:kali2027/pages/contact_page.dart' as _contact_page;
 import 'package:kali2027/pages/gallery_page.dart' as _gallery_page;
 import 'package:kali2027/pages/main_page.dart' as _main_page;
-import 'package:kali2027/pages/projects_page.dart' as _projects_page;
 import 'package:kali2027/app.dart' as _app;
 
 /// Default [ServerOptions] for use with your Jaspr project.
@@ -45,6 +45,8 @@ ServerOptions get defaultServerOptions => ServerOptions(
           'photo_slideshow',
           params: __photo_slideshowPhotoSlideshow,
         ),
+    _project_carousel.ProjectCarousel:
+        ClientTarget<_project_carousel.ProjectCarousel>('project_carousel'),
     _typewriter.Typewriter: ClientTarget<_typewriter.Typewriter>(
       'typewriter',
       params: __typewriterTypewriter,
@@ -56,7 +58,8 @@ ServerOptions get defaultServerOptions => ServerOptions(
     ..._content_panel.ContentPanel.styles,
     ..._header.Header.styles,
     ..._photo_slideshow.PhotoSlideshow.styles,
-    ..._project_entry.ProjectEntry.styles,
+    ..._project_card.ProjectCard.styles,
+    ..._project_carousel.ProjectCarousel.styles,
     ..._section_card.SectionCard.styles,
     ..._section_nav.SectionNav.styles,
     ..._site_menu.SiteMenu.styles,
@@ -65,7 +68,6 @@ ServerOptions get defaultServerOptions => ServerOptions(
     ..._contact_page.ContactPage.styles,
     ..._gallery_page.GalleryPage.styles,
     ..._main_page.MainPage.styles,
-    ..._projects_page.ProjectsPage.styles,
   ],
 );
 

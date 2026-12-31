@@ -5,6 +5,7 @@ import 'package:kali2027/constants/theme.dart';
 List<StyleRule> get contentPanelStyles => [
   css('.content-panel', [
     css('&').styles(
+      minWidth: 0.px,
       maxWidth: 1020.px,
       padding: .all(Space.panel),
       radius: panelRadius,
