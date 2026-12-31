@@ -4,7 +4,7 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:kali2027/components/photo_slideshow.style.dart';
 
-/// Shows one of [photos] at a time, moving on every five seconds or when clicked.
+/// Shows one of [photos] at a time, cross-fading to the next every five seconds or when clicked.
 @client
 class PhotoSlideshow extends StatefulComponent {
   /// Creates a slideshow of image URLs.
@@ -22,7 +22,10 @@ class PhotoSlideshow extends StatefulComponent {
 
 class _PhotoSlideshowState extends State<PhotoSlideshow> {
   Timer? _timer;
+  int? _previous;
   int _index = 0;
+
+  int get _upcoming => (_index + 1) % component.photos.length;
 
   @override
   void initState() {
@@ -42,7 +45,10 @@ class _PhotoSlideshowState extends State<PhotoSlideshow> {
   }
 
   void _next() {
-    setState(() => _index = (_index + 1) % component.photos.length);
+    setState(() {
+      _previous = _index;
+      _index = _upcoming;
+    });
     _schedule();
   }
 
@@ -53,7 +59,16 @@ class _PhotoSlideshowState extends State<PhotoSlideshow> {
       type: .button,
       onClick: _next,
       attributes: {'aria-label': 'Next photo'},
-      [img(src: component.photos[_index], alt: '')],
+      [
+        // The outgoing photo fades out as the current one fades in; the upcoming one loads out of sight.
+        for (final i in [?_previous, _index, _upcoming])
+          img(
+            key: ValueKey(i),
+            src: component.photos[i],
+            alt: '',
+            classes: i == _index ? 'is-current' : null,
+          ),
+      ],
     );
   }
 }

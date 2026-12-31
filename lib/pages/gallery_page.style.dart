@@ -17,7 +17,7 @@ List<StyleRule> get galleryPageStyles => [
   css.media(MediaQuery.screen(maxWidth: Breakpoints.desktopBelow), [
     css('.gallery-content').styles(
       padding: .only(bottom: Space.gutter),
-      gridTemplate: GridTemplate(columns: GridTracks([GridTrack(.fr(1))])),
+      gridTemplate: GridTemplate(columns: GridTracks([GridTrack(.minmax(TrackSize(0.px), .fr(1)))])),
       gap: .all(Space.gutter),
     ),
   ]),

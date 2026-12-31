@@ -22,6 +22,15 @@ abstract final class SiteLinks {
   /// js_interop demo code.
   static const trexDemo = 'https://github.com/slowGen/trex';
 
+  /// VS Code extension demo code.
+  static const vsCodeDemo = 'https://github.com/SlowGen/ext_poc';
+
+  /// Kali's company.
+  static const checksOnMe = 'https://checkson.me';
+
+  /// The first ChecksOnMe product.
+  static const julep = 'https://www.gojulep.com';
+
   /// Flutteristas Conference 2025.
   static const flutteristas = 'https://flutteristas.org/flutteristas-conference/2025';
 

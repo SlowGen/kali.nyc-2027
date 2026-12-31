@@ -6,7 +6,7 @@ List<StyleRule> get projectsPageStyles => [
   css('.projects-content').styles(
     display: .grid,
     justifyContent: .center,
-    alignItems: .center,
+    alignItems: .stretch,
     gridTemplate: GridTemplate(columns: GridTracks([GridTrack(.auto), GridTrack(.auto)])),
     gap: .all(Space.gridGap),
   ),

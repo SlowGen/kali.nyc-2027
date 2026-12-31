@@ -8,6 +8,7 @@ List<StyleRule> get aboutPageStyles => [
     display: .flex,
     flexDirection: .column,
     justifyContent: .spaceBetween,
+    gap: .all(10.px),
   ),
   css('.about-photo').styles(padding: .only(left: Space.panel)),
   css.media(MediaQuery.screen(maxWidth: Breakpoints.desktopBelow), [
