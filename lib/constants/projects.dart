@@ -17,12 +17,20 @@ const List<Project> projects = [
   (
     title: 'FlutterCon USA Speaker',
     description:
-        'As a frequent speaker at FlutterCon, I have established subject matter expertise with Flutter Web, particularly in the usage of js_interop and creating browser and VS Code extensions. Be sure to see the demo code in my Github.',
+        'As a frequent speaker at FlutterCon, I have established subject matter expertise with Flutter Web, particularly in the usage of js_interop and creating browser and VS Code extensions.',
     links: [
       (label: 'Watch my talks', href: SiteLinks.flutterConTalks),
       (label: 'Browser Extension Demo', href: SiteLinks.bookmarksDemo),
       (label: 'js_interop Demo', href: SiteLinks.trexDemo),
       (label: 'VS Code Extension Demo', href: SiteLinks.vsCodeDemo),
+    ],
+  ),
+  (
+    title: 'Work History',
+    description:
+        'With a storied career spanning early web development, NYC hospitality, and modern startups. I have earned expertise in creating niche, greenfield applications solving complex and interesting business problems.',
+    links: [
+      (label: 'LinkedIn', href: SiteLinks.linkedIn),
     ],
   ),
   (
@@ -39,14 +47,6 @@ const List<Project> projects = [
         'SlowGen is my coding handle, and the name behind all of my side projects and independent developer work.',
     links: [
       (label: 'GitHub', href: SiteLinks.github),
-    ],
-  ),
-  (
-    title: 'Work History',
-    description:
-        'With a storied career spanning early web development, NYC hospitality, and modern startups. I have earned expertise in creating niche, greenfield applications solving complex and interesting business problems.',
-    links: [
-      (label: 'LinkedIn', href: SiteLinks.linkedIn),
     ],
   ),
   (
