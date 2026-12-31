@@ -6,6 +6,10 @@
 
 import 'package:jaspr/client.dart';
 
+import 'package:kali2027/components/photo_slideshow.dart'
+    deferred as _photo_slideshow;
+import 'package:kali2027/components/typewriter.dart' deferred as _typewriter;
+
 /// Default [ClientOptions] for use with your Jaspr project.
 ///
 /// Use this to initialize Jaspr **before** calling [runApp].
@@ -25,4 +29,23 @@ import 'package:jaspr/client.dart';
 ClientOptions get defaultClientOptions => ClientOptions(clients: _$clients);
 
 // A top-level function, so hot reload picks up added or removed clients.
-Map<String, ClientLoader> _$clients() => {};
+Map<String, ClientLoader> _$clients() => {
+  'photo_slideshow': ClientLoader(
+    (p) => _photo_slideshow.PhotoSlideshow(
+      photos: p.get<List<Object?>>('photos').cast<String>(),
+    ),
+    loader: _photo_slideshow.loadLibrary,
+    libraryId: kDebugMode
+        ? 'package:kali2027/components/photo_slideshow.dart'
+        : null,
+  ),
+  'typewriter': ClientLoader(
+    (p) => _typewriter.Typewriter(
+      phrases: p.get<List<Object?>>('phrases').cast<String>(),
+    ),
+    loader: _typewriter.loadLibrary,
+    libraryId: kDebugMode
+        ? 'package:kali2027/components/typewriter.dart'
+        : null,
+  ),
+};
