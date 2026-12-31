@@ -39,4 +39,6 @@ Skills live in `.agents/skills/`; `.claude/skills` is a symlink to it.
 
 ## Deployment
 
-Firebase Hosting, project `kali-nyc-83086`, publishing `build/jaspr/`. A deploy replaces the live kali.nyc.
+Firebase Hosting, project `kali-nyc-83086`, publishing `build/jaspr/`.
+
+Every push to `main` runs `.github/workflows/firebase-hosting-merge.yml`, which builds the site and **replaces the live kali.nyc**. It needs the repository secret `FIREBASE_SERVICE_ACCOUNT_KALI_NYC_83086`. The Dart SDK and `jaspr_cli` versions are pinned there; update them together with `pubspec.yaml`.

@@ -43,9 +43,6 @@ abstract final class Space {
   static final Unit column = 400.px;
 }
 
-/// Minimum touch target size on small screens.
-final Unit minTap = 44.px;
-
 /// Corner radius of panels and section cards.
 const panelRadius = BorderRadius.all(Radius.circular(Unit.pixels(20)));
 

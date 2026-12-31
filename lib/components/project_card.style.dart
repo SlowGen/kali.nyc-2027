@@ -23,10 +23,10 @@ List<StyleRule> get projectCardStyles => [
       lineHeight: 28.px,
     ),
     css('hr').styles(
+      height: 1.px,
       margin: .zero,
-      border: .only(
-        top: .solid(color: const Color.rgba(0, 0, 0, 0.12), width: 1.px),
-      ),
+      border: .none,
+      backgroundColor: const Color.rgba(0, 0, 0, 0.12),
     ),
     css('a').styles(textDecoration: .none),
     css('a:hover').styles(textDecoration: const TextDecoration(line: .underline)),
